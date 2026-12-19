@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Petualangan Tetes Air – Siklus Air</title>
+<meta name="claude:search" content="Media belajar interaktif IPAS kelas 5 SD tentang siklus air. Murid menjelajahi gambar siklus air, mengurutkan tahapan, menjawab 5 soal pilihan ganda, lalu refleksi. Tampilan cerah dan ramah anak, mirip permainan edukasi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#dff4ff;--sea:#1e90ff;--deep:#0b4f8a;--sun:#ffc42e;--leaf:#33b46b;--coral:#ff6b5b;--ink:#12324d;--card:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;font-weight:500;font-size:18px;line-height:1.55;color:var(--ink);background:linear-gradient(#bfe9ff,#eafaff 60%,#fff);min-height:100vh}
+h1,h2,h3,.btn{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);font-weight:800;color:var(--deep)}
+h2{font-size:clamp(1.6rem,4.5vw,2.2rem);font-weight:800;color:var(--deep);margin-bottom:.6rem}
+main{max-width:880px;margin:0 auto;padding:14px 16px 90px}
+.dots{display:flex;gap:8px;justify-content:center;margin:6px 0 14px}
+.dots i{width:34px;height:10px;border-radius:9px;background:#fff;border:2px solid var(--sea);transition:.3s}
+.dots i.on{background:var(--sea)}.dots i.done{background:var(--leaf);border-color:var(--leaf)}
+.slide{display:none;background:var(--card);border-radius:28px;padding:clamp(18px,4vw,34px);box-shadow:0 10px 0 #b9e0f7}
+.slide.show{display:block}
+.btn{border:0;border-radius:999px;padding:12px 26px;font-size:1.15rem;font-weight:800;cursor:pointer;background:var(--sun);color:var(--ink);box-shadow:0 5px 0 #d49a00;transition:transform .12s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #d49a00}
+.btn.sec{background:#fff;border:3px solid var(--sea);box-shadow:0 5px 0 #9fd1f7;color:var(--deep)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
+.nav{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;max-width:880px;margin:0 auto;pointer-events:none}
+.nav .btn{pointer-events:auto}
+/* opening */
+.hero{text-align:center}
+.hero .scene{font-size:4.2rem;display:flex;justify-content:center;gap:10px;margin-bottom:6px}
+.hero .scene span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
+.hero .scene span:nth-child(2){animation-delay:.4s}.hero .scene span:nth-child(3){animation-delay:.8s}.hero .scene span:nth-child(4){animation-delay:1.2s}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.idn{display:inline-flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.chip{background:var(--sky);border-radius:999px;padding:4px 14px;font-weight:700;font-size:.95rem}
+input[type=text],textarea{font:inherit;border:3px solid var(--sea);border-radius:16px;padding:10px 14px;width:100%;max-width:380px;background:#f7fcff;color:var(--ink)}
+textarea{max-width:100%;min-height:80px}
+/* goals */
+.goal{display:flex;gap:14px;align-items:center;background:#fff8dc;border-radius:20px;padding:16px;margin:10px 0}
+.goal b{font-size:2.2rem}
+/* scene */
+.sc{width:100%;height:auto;border-radius:22px;display:block;background:#bfe9ff}
+.hs{cursor:pointer}.hs circle{fill:#fff;stroke:var(--coral);stroke-width:4;transition:.2s}
+.hs:hover circle,.hs:focus circle,.hs.sel circle{fill:var(--sun);transform-box:fill-box;transform-origin:center;transform:scale(1.18)}
+.hs text{font-family:"Baloo 2",sans-serif;font-weight:800;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px;pointer-events:none}
+.pulse{animation:pulse 1.6s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.15)}}
+.vap{animation:rise 3s linear infinite;opacity:0}
+.vap:nth-child(2){animation-delay:1s}.vap:nth-child(3){animation-delay:2s}
+@keyframes rise{0%{transform:translateY(40px);opacity:0}30%{opacity:.9}100%{transform:translateY(-60px);opacity:0}}
+.rain line{stroke:#1e6fd0;stroke-width:4;stroke-linecap:round;animation:fall 1s linear infinite}
+.rain line:nth-child(2n){animation-delay:.35s}.rain line:nth-child(3n){animation-delay:.7s}
+@keyframes fall{0%{transform:translateY(-10px);opacity:0}30%{opacity:1}100%{transform:translateY(50px);opacity:0}}
+.cloud{animation:drift 7s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(22px)}}
+.rays{transform-origin:70px 60px;animation:spin 20s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.info{margin-top:12px;background:var(--sky);border-radius:20px;padding:14px 18px;min-height:110px}
+.info h3{font-size:1.5rem;color:var(--deep)}
+.prog{font-weight:700;margin-top:8px}
+/* order */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.oc{position:relative;border:4px solid var(--sea);background:#fff;border-radius:22px;padding:16px 10px;text-align:center;font:inherit;font-weight:700;cursor:pointer;color:var(--ink);transition:transform .15s}
+.oc:hover{transform:translateY(-4px)}
+.oc .em{font-size:2.6rem;display:block}
+.oc.ok{background:#d9f7e6;border-color:var(--leaf);cursor:default;transform:none}
+.oc .no{position:absolute;top:-12px;left:-8px;width:34px;height:34px;border-radius:50%;background:var(--leaf);color:#fff;font-family:"Baloo 2";font-size:1.3rem;display:none;place-items:center}
+.oc.ok .no{display:grid}
+.oc.bad{animation:shake .4s;border-color:var(--coral)}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.msg{min-height:3.2em;font-weight:700;border-radius:16px;padding:10px 14px;background:#fff8dc}
+/* quiz */
+.opt{display:block;width:100%;text-align:left;margin:10px 0;padding:14px 18px;font:inherit;font-weight:700;border:3px solid var(--sea);background:#fff;border-radius:18px;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){background:var(--sky)}
+.opt.right{background:#d9f7e6;border-color:var(--leaf)}.opt.wrong{background:#ffe3df;border-color:var(--coral)}
+.fb{border-radius:18px;padding:14px 18px;margin:12px 0;font-weight:700;display:none}
+.fb.good{display:block;background:#d9f7e6;animation:pop .4s}.fb.bad{display:block;background:#ffe9e5}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.04)}}
+.qtop{display:flex;justify-content:space-between;font-weight:800;color:var(--deep)}
+.bar{height:12px;background:#e3f3fb;border-radius:9px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--leaf);width:0;transition:width .4s}
+.stars{font-size:3rem;text-align:center}
+.emo{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.emo button{font-size:2rem;border:3px solid var(--sea);background:#fff;border-radius:18px;padding:6px 14px;cursor:pointer}
+.emo button[aria-pressed=true]{background:var(--sun);border-color:var(--coral)}
+.confetti{position:fixed;top:-20px;font-size:1.6rem;animation:conf 2.6s linear forwards;pointer-events:none;z-index:9}
+@keyframes conf{to{transform:translateY(105vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="dots" id="dots" aria-hidden="true"></div>
+
+<!-- 1 Pembuka -->
+<section class="slide hero" id="s0">
+  <div class="scene" aria-hidden="true"><span>☀️</span><span>☁️</span><span>🌧️</span><span>🌊</span></div>
+  <h1>Petualangan Tetes Air</h1>
+  <p>Ikuti perjalanan setetes air yang tidak pernah berhenti berputar!</p>
+  <div class="idn"><span class="chip">IPAS</span><span class="chip">Kelas 5 SD</span><span class="chip">Siklus Air</span></div>
+  <p><label for="nm">Siapa namamu, Petualang?</label><br><input type="text" id="nm" placeholder="Ketik namamu di sini" maxlength="30"></p>
+  <button class="btn" onclick="go(1)">Mulai petualangan 🚀</button>
+</section>
+
+<!-- 2 Tujuan -->
+<section class="slide" id="s1">
+  <h2>Misi kita hari ini</h2>
+  <p id="hi">Halo, Petualang! Ini misimu:</p>
+  <div class="goal"><b>🎯</b><div>Kamu bisa <strong>menyebutkan dan mengurutkan tahapan siklus air</strong>.</div></div>
+  <div class="goal"><b>🔍</b><div>Kamu akan <strong>menjelajah</strong>, <strong>bermain urutan</strong>, lalu <strong>menjawab 5 soal</strong>.</div></div>
+  <div class="goal"><b>⭐</b><div>Kumpulkan bintang sebanyak-banyaknya!</div></div>
+</section>
+
+<!-- 3 Materi -->
+<section class="slide" id="s2">
+  <h2>Jelajahi perjalanan air</h2>
+  <p>Ketuk tombol bulat pada gambar untuk mengenal setiap tahapan.</p>
+  <svg class="sc" viewBox="0 0 600 340" role="img" aria-label="Gambar siklus air: matahari, laut, awan, hujan, dan sungai">
+    <rect width="600" height="340" fill="#bfe9ff"/>
+    <g class="rays"><circle cx="70" cy="60" r="44" fill="none" stroke="#ffc42e" stroke-width="10" stroke-dasharray="8 14" stroke-linecap="round"/></g>
+    <circle cx="70" cy="60" r="30" fill="#ffc42e"/>
+    <path d="M300 340V250Q380 240 420 190L500 110 560 185 600 205V340Z" fill="#33b46b"/>
+    <path d="M500 110l-22 28 14-6 10 12 10-12 14 6z" fill="#fff"/>
+    <rect y="235" width="310" height="105" fill="#1e90ff"/>
+    <path d="M0 235q25-12 50 0t50 0 50 0 50 0 50 0 50 0 10 0" fill="none" stroke="#7fc4ff" stroke-width="5"/>
+    <path d="M490 150Q470 215 410 255Q350 285 305 282" fill="none" stroke="#1e90ff" stroke-width="12" stroke-linecap="round"/>
+    <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
+      <path class="vap" d="M80 215q-8-14 0-28t0-28"/><path class="vap" d="M130 215q-8-14 0-28t0-28"/><path class="vap" d="M180 215q-8-14 0-28t0-28"/></g>
+    <g class="cloud"><g fill="#fff"><ellipse cx="340" cy="78" rx="62" ry="30"/><circle cx="305" cy="62" r="28"/><circle cx="355" cy="52" r="34"/></g>
+      <g class="rain"><line x1="310" y1="115" x2="306" y2="135"/><line x1="335" y1="118" x2="331" y2="138"/><line x1="360" y1="115" x2="356" y2="135"/><line x1="385" y1="118" x2="381" y2="138"/></g></g>
+    <g class="hs" id="h0" tabindex="0" role="button" aria-label="Penguapan"><circle class="pulse" cx="130" cy="200" r="26"/><text x="130" y="209" font-size="26" text-anchor="middle">☀️</text><text x="130" y="248" font-size="17" text-anchor="middle">Penguapan</text></g>
+    <g class="hs" id="h1" tabindex="0" role="button" aria-label="Pengembunan"><circle class="pulse" cx="230" cy="70" r="26"/><text x="230" y="79" font-size="26" text-anchor="middle">☁️</text><text x="230" y="116" font-size="17" text-anchor="middle">Pengembunan</text></g>
+    <g class="hs" id="h2" tabindex="0" role="button" aria-label="Presipitasi"><circle class="pulse" cx="450" cy="70" r="26"/><text x="450" y="79" font-size="26" text-anchor="middle">🌧️</text><text x="450" y="116" font-size="17" text-anchor="middle">Presipitasi</text></g>
+    <g class="hs" id="h3" tabindex="0" role="button" aria-label="Pengumpulan"><circle class="pulse" cx="380" cy="285" r="26"/><text x="380" y="294" font-size="26" text-anchor="middle">🏞️</text><text x="380" y="332" font-size="17" text-anchor="middle">Pengumpulan</text></g>
+  </svg>
+  <div class="info" id="info"><h3>Ayo ketuk salah satu tombol! 👆</h3><p>Setetes air akan bercerita kepadamu.</p></div>
+  <div class="prog" id="prog">Sudah dijelajahi: 0 dari 4</div>
+</section>
+
+<!-- 4 Aktivitas -->
+<section class="slide" id="s3">
+  <h2>Permainan: urutkan perjalanan air</h2>
+  <p>Ketuk kartu sesuai urutan, mulai dari tahap <strong>pertama</strong>.</p>
+  <div class="cards" id="cards"></div>
+  <div class="msg" id="omsg" aria-live="polite">Kartu mana yang terjadi lebih dulu? 🤔</div>
+  <p><button class="btn sec" onclick="initOrder()">Main lagi 🔄</button></p>
+</section>
+
+<!-- 5 Kuis -->
+<section class="slide" id="s4">
+  <div class="qtop"><span id="qn">Soal 1 dari 5</span><span id="qs">⭐ 0</span></div>
+  <div class="bar"><i id="qb"></i></div>
+  <h2 id="qq" style="font-size:1.5rem"></h2>
+  <div id="qo"></div>
+  <div class="fb" id="fb" aria-live="polite"></div>
+  <button class="btn" id="qnext" style="display:none"></button>
+</section>
+
+<!-- 6 Refleksi -->
+<section class="slide" id="s5">
+  <h2 id="rt">Petualangan selesai!</h2>
+  <div class="stars" id="rs"></div>
+  <p id="rm" style="text-align:center;font-weight:700"></p>
+  <h3>Refleksiku</h3>
+  <p>Bagaimana perasaanmu setelah belajar siklus air?</p>
+  <div class="emo" id="emo"><button aria-pressed="false" aria-label="Senang sekali">🤩</button><button aria-pressed="false" aria-label="Paham">😊</button><button aria-pressed="false" aria-label="Masih bingung">🤔</button></div>
+  <p><label for="rf">Satu hal baru yang kupelajari hari ini:</label><br><textarea id="rf" placeholder="Tulis dengan kata-katamu sendiri"></textarea></p>
+  <p id="rok" style="font-weight:700;color:var(--leaf)"></p>
+  <button class="btn" onclick="resetQuiz()">Ulangi kuis 🔁</button>
+</section>
+</main>
+
+<div class="nav"><button class="btn sec" id="bp" onclick="go(cur-1)">← Kembali</button><button class="btn" id="bn" onclick="go(cur+1)">Lanjut →</button></div>
+
+<script>
+const T=[
+ {n:"Penguapan",e:"☀️",t:"Matahari memanaskan air di laut, sungai, dan danau. Air berubah menjadi uap air yang tidak terlihat, lalu naik ke udara."},
+ {n:"Pengembunan",e:"☁️",t:"Di langit udara lebih dingin. Uap air berubah menjadi titik-titik air yang sangat kecil dan berkumpul menjadi awan."},
+ {n:"Presipitasi",e:"🌧️",t:"Titik air di awan makin banyak dan berat. Air pun jatuh ke bumi sebagai hujan. Di tempat yang sangat dingin, bisa jadi salju."},
+ {n:"Pengumpulan",e:"🏞️",t:"Air hujan mengalir ke sungai, danau, dan laut, atau meresap ke dalam tanah. Setelah itu matahari menguapkannya lagi. Siklus berulang!"}];
+const Q=[
+ {q:"Matahari memanaskan air laut sehingga berubah menjadi uap air. Tahap ini bernama ...",o:["Pengembunan","Penguapan","Presipitasi","Pengumpulan"],a:1,x:"Penguapan terjadi saat air dipanaskan matahari lalu berubah menjadi uap air dan naik ke udara."},
+ {q:"Uap air yang dingin berubah menjadi titik air kecil dan membentuk awan. Tahap ini bernama ...",o:["Pengembunan","Penguapan","Pengumpulan","Presipitasi"],a:0,x:"Pengembunan terjadi saat uap air menjadi dingin lalu berubah menjadi titik-titik air yang membentuk awan."},
+ {q:"Apa arti presipitasi?",o:["Air naik ke langit","Air meresap ke tanah","Air jatuh dari awan ke bumi","Air berubah menjadi awan"],a:2,x:"Presipitasi adalah jatuhnya air dari awan ke bumi, misalnya sebagai hujan atau salju."},
+ {q:"Urutan tahapan siklus air yang benar adalah ...",o:["Pengembunan → Penguapan → Presipitasi → Pengumpulan","Presipitasi → Penguapan → Pengembunan → Pengumpulan","Penguapan → Presipitasi → Pengembunan → Pengumpulan","Penguapan → Pengembunan → Presipitasi → Pengumpulan"],a:3,x:"Air lebih dulu menguap, uapnya mengembun jadi awan, lalu turun sebagai hujan, dan terkumpul di sungai, danau, atau laut."},
+ {q:"Apa yang membuat siklus air terus berputar?",o:["Panas dari matahari","Angin dari kipas","Cahaya bulan","Suara petir"],a:0,x:"Panas matahari menguapkan air sehingga perjalanan air bisa terus berulang."}];
+const PRAISE=["Hebat sekali! 🎉","Keren, jawabanmu tepat! 🌟","Pintar! Kamu memang jago siklus air! 👏","Luar biasa! Pertahankan ya! 🏅","Mantap, kamu sangat teliti! 💧"];
+const N=6;let cur=0,seen=new Set(),ordNext=0,qi=0,score=0,done=new Set();
+const $=id=>document.getElementById(id);
+const dots=$("dots");for(let i=0;i<N;i++)dots.appendChild(document.createElement("i"));
+function go(i){
+  if(i<0||i>=N)return;
+  if(i>=1&&cur===0){const n=$("nm").value.trim();$("hi").textContent="Halo, "+(n||"Petualang")+"! Ini misimu:";}
+  cur=i;document.querySelectorAll(".slide").forEach((s,k)=>s.classList.toggle("show",k===i));
+  [...dots.children].forEach((d,k)=>{d.className=k===i?"on":(k<i?"done":"")});
+  $("bp").style.visibility=i===0?"hidden":"visible";
+  $("bn").style.display=(i===0||i===4||i===5)?"none":"";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+/* jelajah */
+T.forEach((s,i)=>{const g=$("h"+i);const f=()=>{
+  document.querySelectorAll(".hs").forEach(h=>h.classList.remove("sel"));g.classList.add("sel");
+  $("info").innerHTML="<h3>"+(i+1)+". "+s.n+" "+s.e+"</h3><p>"+s.t+"</p>";
+  seen.add(i);$("prog").textContent=seen.size===4?"Hebat! Kamu sudah menjelajahi semua tahapan 🎉":"Sudah dijelajahi: "+seen.size+" dari 4";};
+  g.onclick=f;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f();}};});
+/* urutan */
+function initOrder(){
+  ordNext=0;const c=$("cards");c.innerHTML="";
+  [2,0,3,1].map(i=>i).sort(()=>Math.random()-.5).forEach(i=>{
+    const b=document.createElement("button");b.className="oc";b.innerHTML='<span class="no"></span><span class="em">'+T[i].e+'</span>'+T[i].n;
+    b.onclick=()=>{
+      if(b.classList.contains("ok"))return;
+      if(i===ordNext){b.classList.add("ok");b.querySelector(".no").textContent=ordNext+1;ordNext++;
+        $("omsg").textContent=ordNext===4?"Hebat! Urutannya benar: Penguapan → Pengembunan → Presipitasi → Pengumpulan, lalu berulang lagi 🔄":"Benar! Sekarang tahap ke-"+(ordNext+1)+" yang mana? 👍";
+        if(ordNext===4)boom();
+      }else{b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad");
+        $("omsg").textContent="Belum pas. Ingat: air harus naik ke langit dulu sebelum jadi hujan. Coba lagi ya! 💪";}
+    };c.appendChild(b);});
+  $("omsg").textContent="Kartu mana yang terjadi lebih dulu? 🤔";
+}
+/* kuis */
+function showQ(){
+  const q=Q[qi];$("qn").textContent="Soal "+(qi+1)+" dari 5";$("qs").textContent="⭐ "+score;$("qb").style.width=(qi/5*100)+"%";
+  $("qq").textContent=q.q;$("fb").className="fb";$("qnext").style.display="none";
+  const o=$("qo");o.innerHTML="";
+  q.o.forEach((t,k)=>{const b=document.createElement("button");b.className="opt";b.textContent=String.fromCharCode(65+k)+". "+t;
+    b.onclick=()=>pick(k);o.appendChild(b);});
+}
+function pick(k){
+  const q=Q[qi],bs=[...document.querySelectorAll(".opt")];bs.forEach(b=>b.disabled=true);
+  bs[q.a].classList.add("right");const fb=$("fb");
+  if(k===q.a){score++;fb.className="fb good";fb.textContent=PRAISE[qi%PRAISE.length];}
+  else{bs[k].classList.add("wrong");fb.className="fb bad";fb.textContent="Belum tepat, tidak apa-apa! "+q.x;}
+  $("qs").textContent="⭐ "+score;$("qb").style.width=((qi+1)/5*100)+"%";
+  const n=$("qnext");n.style.display="";n.textContent=qi<4?"Soal berikutnya →":"Lihat hasilku 🏆";
+  n.onclick=()=>{if(qi<4){qi++;showQ();}else finish();};
+}
+function finish(){
+  go(5);$("rs").textContent="⭐".repeat(score)+"☆".repeat(5-score);
+  $("rt").textContent="Petualangan selesai, "+($("nm").value.trim()||"Petualang")+"!";
+  $("rm").textContent="Kamu benar "+score+" dari 5 soal. "+(score===5?"Sempurna! Kamu Master Siklus Air! 🏆":score>=3?"Bagus sekali! Sedikit lagi jadi master. 💧":"Semangat! Ulangi kuis dan baca lagi materinya, pasti bisa. 💪");
+  if(score>=3)boom();
+}
+function resetQuiz(){qi=0;score=0;go(4);showQ();}
+document.querySelectorAll("#emo button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#emo button").forEach(x=>x.setAttribute("aria-pressed","false"));
+  b.setAttribute("aria-pressed","true");$("rok").textContent="Terima kasih sudah berbagi perasaanmu! 💙";});
+function boom(){for(let i=0;i<22;i++){const s=document.createElement("span");s.className="confetti";s.textContent=["💧","⭐","🌈","☁️"][i%4];
+  s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),3600);}}
+initOrder();showQ();go(0);
+</script>
+</body>
+</html>
